@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A1A0F"
+    android:background="#081A10"
     android:fillViewport="true">
 
     <LinearLayout
@@ -16,78 +17,149 @@
             android:id="@+id/landingLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
+            android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="التقويم الشامل"
-                android:textColor="#D4AF37"
-                android:textSize="18sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="الخيرة المباركة"
-                android:textColor="#F6E9C7"
-                android:textSize="32sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
-
-            <TextView
+            <!-- Outer gold frame card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="اطلب الخيرة وتوكل على الله، ستظهر لك آية مع تفسيرها للعامة والتجارة والزواج."
-                android:textColor="#F6E9C7"
-                android:textSize="16sp"
-                android:gravity="center"
-                android:layout_marginTop="16dp" />
+                app:cardBackgroundColor="#0F2A1A"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="12dp"
+                app:strokeColor="#D4AF37"
+                app:strokeWidth="1dp">
 
-            <Button
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="التقويم الشامل"
+                        android:textColor="#D4AF37"
+                        android:textSize="14sp"
+                        android:letterSpacing="0.3" />
+
+                    <View
+                        android:layout_width="56dp"
+                        android:layout_height="1dp"
+                        android:background="#D4AF37"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="الخيرة المباركة"
+                        android:textColor="#F6E9C7"
+                        android:textSize="34sp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="اطلب الخيرة وتوكل على الله، ستظهر لك آية مع تفسيرها للعامة والتجارة والزواج."
+                        android:textColor="#E8DCC0"
+                        android:textSize="16sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="14dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Main CTA with shadow -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnKhira"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="62dp"
                 android:text="اطلب الخيرة"
-                android:textSize="18sp"
-                android:layout_marginTop="24dp" />
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#0A1A0F"
+                app:backgroundTint="#D4AF37"
+                app:cornerRadius="31dp"
+                app:elevation="10dp"
+                android:layout_marginTop="20dp" />
 
+            <!-- Search card cream -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#F6E9C7"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="8dp">
+
+                    <EditText
+                        android:id="@+id/etPage"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="48dp"
+                        android:hint="ابحث برقم الصفحة"
+                        android:inputType="number"
+                        android:textColor="#0A1A0F"
+                        android:textColorHint="#8A7D5A"
+                        android:textSize="16sp"
+                        android:background="@android:color/transparent"
+                        android:paddingStart="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSearch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:text="بحث"
+                        android:textSize="16sp"
+                        android:textColor="#F6E9C7"
+                        app:backgroundTint="#15803D"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Secondary actions -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="12dp">
 
-                <EditText
-                    android:id="@+id/etPage"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHistory"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:layout_height="56dp"
-                    android:hint="رقم الصفحة"
-                    android:inputType="number"
-                    android:textColor="#F6E9C7"
-                    android:textColorHint="#AAAAAA" />
+                    android:layout_height="50dp"
+                    android:text="السجل"
+                    android:textColor="#D4AF37"
+                    app:strokeColor="#D4AF37"
+                    app:cornerRadius="25dp" />
 
-                <Button
-                    android:id="@+id/btnSearch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="56dp"
-                    android:text="بحث" />
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="0dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnClearHistory"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:text="مسح السجل"
+                    android:textColor="#E8DCC0"
+                    app:strokeColor="#5A6B5E"
+                    app:cornerRadius="25dp" />
             </LinearLayout>
-
-            <Button
-                android:id="@+id/btnHistory"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="السجل"
-                android:layout_marginTop="12dp" />
-
-            <Button
-                android:id="@+id/btnClearHistory"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="مسح السجل"
-                android:layout_marginTop="8dp" />
         </LinearLayout>
 
         <!-- RESULT -->
@@ -98,102 +170,204 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <TextView
-                android:id="@+id/tvAyah"
+            <!-- Ayah card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#F6E9C7"
-                android:textSize="22sp"
-                android:gravity="center"
-                android:layout_marginTop="8dp" />
+                app:cardBackgroundColor="#F6E9C7"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="10dp">
 
-            <TextView
-                android:id="@+id/tvSurahInfo"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvAyah"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#0A1A0F"
+                        android:textSize="23sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvSurahInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#15803D"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Khira -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#D4AF37"
-                android:textSize="15sp"
-                android:gravity="center"
-                android:layout_marginTop="8dp" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                android:layout_marginTop="12dp">
 
-            <TextView
-                android:id="@+id/tvKhiraKeyword"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvKhiraKeyword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#15803D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvKhira"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#1A1A1A"
+                        android:textSize="16sp"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tijara -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#15803D"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:layout_marginTop="20dp" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                android:layout_marginTop="10dp">
 
-            <TextView
-                android:id="@+id/tvKhira"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvTijaraKeyword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#15803D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTijara"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#1A1A1A"
+                        android:textSize="16sp"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Zawaj -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#F6E9C7"
-                android:textSize="16sp"
-                android:layout_marginTop="6dp" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                android:layout_marginTop="10dp">
 
-            <TextView
-                android:id="@+id/tvTijaraKeyword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#15803D"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:layout_marginTop="16dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvTijara"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#F6E9C7"
-                android:textSize="16sp"
-                android:layout_marginTop="6dp" />
+                    <TextView
+                        android:id="@+id/tvZawajKeyword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#15803D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvZawajKeyword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#15803D"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:layout_marginTop="16dp" />
+                    <TextView
+                        android:id="@+id/tvZawaj"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#1A1A1A"
+                        android:textSize="16sp"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/tvZawaj"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#F6E9C7"
-                android:textSize="16sp"
-                android:layout_marginTop="6dp" />
-
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnNewKhira"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="58dp"
                 android:text="خيرة جديدة"
-                android:layout_marginTop="24dp" />
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#0A1A0F"
+                app:backgroundTint="#D4AF37"
+                app:cornerRadius="29dp"
+                app:elevation="8dp"
+                android:layout_marginTop="18dp" />
 
-            <Button
-                android:id="@+id/btnShare"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="مشاركة"
-                android:layout_marginTop="8dp" />
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
 
-            <Button
-                android:id="@+id/btnHistory2"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="السجل"
-                android:layout_marginTop="8dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnShare"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:text="مشاركة"
+                    android:textColor="#D4AF37"
+                    app:strokeColor="#D4AF37"
+                    app:cornerRadius="25dp" />
 
-            <Button
-                android:id="@+id/btnBack"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="رجوع"
-                android:layout_marginTop="8dp" />
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="0dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHistory2"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:text="السجل"
+                    android:textColor="#D4AF37"
+                    app:strokeColor="#D4AF37"
+                    app:cornerRadius="25dp" />
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="0dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBack"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:text="رجوع"
+                    android:textColor="#E8DCC0"
+                    app:strokeColor="#5A6B5E"
+                    app:cornerRadius="25dp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
