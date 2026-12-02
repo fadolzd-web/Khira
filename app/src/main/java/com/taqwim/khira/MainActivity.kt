@@ -12,12 +12,15 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
     private var current: KhiraItem? = null
     private lateinit var prefs: SharedPreferences
+    private var showFullPage = false
 
     private lateinit var landingLayout: LinearLayout
     private lateinit var resultLayout: LinearLayout
@@ -30,6 +33,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvZawajKeyword: TextView
     private lateinit var tvZawaj: TextView
     private lateinit var etPage: EditText
+    private lateinit var tvFullPageText: TextView
+    private lateinit var fullPageCard: MaterialCardView
+    private lateinit var btnTabAyah: MaterialButton
+    private lateinit var btnTabFullPage: MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +54,10 @@ class MainActivity : AppCompatActivity() {
         tvZawajKeyword = findViewById(R.id.tvZawajKeyword)
         tvZawaj = findViewById(R.id.tvZawaj)
         etPage = findViewById(R.id.etPage)
+        tvFullPageText = findViewById(R.id.tvFullPageText)
+        fullPageCard = findViewById(R.id.fullPageCard)
+        btnTabAyah = findViewById(R.id.btnTabAyah)
+        btnTabFullPage = findViewById(R.id.btnTabFullPage)
 
         findViewById<Button>(R.id.btnKhira).setOnClickListener { doKhira() }
         findViewById<Button>(R.id.btnNewKhira).setOnClickListener { doKhira() }
@@ -56,6 +67,25 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnHistory2).setOnClickListener { showHistory() }
         findViewById<Button>(R.id.btnSearch).setOnClickListener { searchByPage() }
         findViewById<Button>(R.id.btnClearHistory).setOnClickListener { clearHistory() }
+        btnTabAyah.setOnClickListener { setTab(false) }
+        btnTabFullPage.setOnClickListener { setTab(true) }
+    }
+
+    private fun setTab(full: Boolean) {
+        showFullPage = full
+        if (full) {
+            fullPageCard.visibility = View.VISIBLE
+            btnTabFullPage.setBackgroundColor(Color.parseColor("#1E3A1E"))
+            btnTabFullPage.setTextColor(Color.WHITE)
+            btnTabAyah.setBackgroundColor(Color.parseColor("#FFF8E7"))
+            btnTabAyah.setTextColor(Color.parseColor("#1E3A1E"))
+        } else {
+            fullPageCard.visibility = View.GONE
+            btnTabAyah.setBackgroundColor(Color.parseColor("#1E3A1E"))
+            btnTabAyah.setTextColor(Color.WHITE)
+            btnTabFullPage.setBackgroundColor(Color.parseColor("#FFF8E7"))
+            btnTabFullPage.setTextColor(Color.parseColor("#1E3A1E"))
+        }
     }
 
     private fun doKhira() {
@@ -70,20 +100,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderResult(item: KhiraItem) {
-        tvAyah.text = item.ayahText
+        tvAyah.text = "﴿ ${item.ayahText} ﴾"
         tvSurahInfo.text = "سورة ${item.surah} - الآية ${item.ayahNumber} - صفحة ${item.page}"
-        tvKhiraKeyword.text = "العامة: ${item.khiraKeyword}"
+        tvFullPageText.text = item.fullPageText
+        tvKhiraKeyword.text = item.khiraKeyword
         tvKhira.text = item.khira
-        tvTijaraKeyword.text = "التجارة: ${item.tijaraKeyword}"
+        tvTijaraKeyword.text = item.tijaraKeyword
         tvTijara.text = item.tijara
-        tvZawajKeyword.text = "الزواج: ${item.zawajKeyword}"
+        tvZawajKeyword.text = item.zawajKeyword
         tvZawaj.text = item.zawaj
         try {
-            tvKhiraKeyword.setTextColor(Color.parseColor(item.khiraColorHex))
-            tvTijaraKeyword.setTextColor(Color.parseColor(item.tijaraColorHex))
-            tvZawajKeyword.setTextColor(Color.parseColor(item.zawajColorHex))
+            tvKhiraKeyword.setBackgroundColor(Color.parseColor(item.khiraColorHex))
+            tvTijaraKeyword.setBackgroundColor(Color.parseColor(item.tijaraColorHex))
+            tvZawajKeyword.setBackgroundColor(Color.parseColor(item.zawajColorHex))
         } catch (e: Exception) {
         }
+        setTab(false)
     }
 
     private fun saveHistory(item: KhiraItem) {
@@ -114,7 +146,7 @@ class MainActivity : AppCompatActivity() {
         }
         val labels = items.map { "سورة ${it.surah} - الآية ${it.ayahNumber} - صفحة ${it.page}" }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle("سجل الخيرة")
+            .setTitle("السجل • آخر ${items.size} خيرات")
             .setItems(labels) { _, which ->
                 val item = items[which]
                 current = item
@@ -136,6 +168,10 @@ class MainActivity : AppCompatActivity() {
         val page = txt.toIntOrNull()
         if (page == null) {
             Toast.makeText(this, "اكتب رقم صفحة صحيح", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (page % 2 == 0) {
+            Toast.makeText(this, "أدخل رقم فردي 1-603", Toast.LENGTH_SHORT).show()
             return
         }
         val found = KhiraData.items.firstOrNull { it.page == page }
