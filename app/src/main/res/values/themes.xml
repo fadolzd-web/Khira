@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Khira" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#15803D</item>
+        <item name="colorPrimaryVariant">#0A1A0F</item>
+        <item name="colorOnPrimary">#F6E9C7</item>
+        <item name="android:statusBarColor">#0A1A0F</item>
+    </style>
+</resources>
