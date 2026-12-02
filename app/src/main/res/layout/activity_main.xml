@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A1A0F"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- LANDING -->
+        <LinearLayout
+            android:id="@+id/landingLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="التقويم الشامل"
+                android:textColor="#D4AF37"
+                android:textSize="18sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="الخيرة المباركة"
+                android:textColor="#F6E9C7"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="اطلب الخيرة وتوكل على الله، ستظهر لك آية مع تفسيرها للعامة والتجارة والزواج."
+                android:textColor="#F6E9C7"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:layout_marginTop="16dp" />
+
+            <Button
+                android:id="@+id/btnKhira"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="اطلب الخيرة"
+                android:textSize="18sp"
+                android:layout_marginTop="24dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp">
+
+                <EditText
+                    android:id="@+id/etPage"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="56dp"
+                    android:hint="رقم الصفحة"
+                    android:inputType="number"
+                    android:textColor="#F6E9C7"
+                    android:textColorHint="#AAAAAA" />
+
+                <Button
+                    android:id="@+id/btnSearch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:text="بحث" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnHistory"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="السجل"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/btnClearHistory"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="مسح السجل"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- RESULT -->
+        <LinearLayout
+            android:id="@+id/resultLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvAyah"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#F6E9C7"
+                android:textSize="22sp"
+                android:gravity="center"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvSurahInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#D4AF37"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvKhiraKeyword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#15803D"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginTop="20dp" />
+
+            <TextView
+                android:id="@+id/tvKhira"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#F6E9C7"
+                android:textSize="16sp"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/tvTijaraKeyword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#15803D"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvTijara"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#F6E9C7"
+                android:textSize="16sp"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/tvZawajKeyword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#15803D"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvZawaj"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#F6E9C7"
+                android:textSize="16sp"
+                android:layout_marginTop="6dp" />
+
+            <Button
+                android:id="@+id/btnNewKhira"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="خيرة جديدة"
+                android:layout_marginTop="24dp" />
+
+            <Button
+                android:id="@+id/btnShare"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="مشاركة"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/btnHistory2"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="السجل"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/btnBack"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="رجوع"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
